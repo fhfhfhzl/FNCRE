@@ -222,29 +222,14 @@ h1 {
     color: #fff;
 }
 
-.artist-slider {
-    display: grid;
-    grid-template-columns: 30px minmax(0, 1fr) 30px;
-    gap: clamp(12px, 3vw, 44px);
-    align-items: center;
-}
 
-.artist-slides {
-    display: grid;
-    grid-template-columns: 1fr 1.6fr 1fr;
-    align-items: center;
-    gap: clamp(8px, 1.2vw, 22px);
-    max-width: 1000px;
-    margin: auto;
-    width: 100%;
-}
 
 .category-card {
     position: relative;
     display: block;
     background: #888;
     overflow: hidden;
-    aspect-ratio: .76;
+    aspect-ratio: 1 / 1;
 }
 
 .category-card img {
@@ -268,27 +253,8 @@ h1 {
     font-size: clamp(12px, 1.5vw, 23px);
 }
 
-.arrow {
-    border: 0;
-    background: none;
-    height: 44px;
-    position: relative;
-}
 
-.arrow::after {
-    content: '';
-    display: block;
-    width: 22px;
-    height: 22px;
-    border-top: 2px solid var(--red);
-    border-left: 2px solid var(--red);
-    transform: rotate(-45deg);
-    margin: auto;
-}
 
-.next::after {
-    transform: rotate(135deg);
-}
 
 .release-media {
     position: relative;
@@ -547,15 +513,7 @@ footer a:hover {
         aspect-ratio: .85;
     }
 
-    .artist-slider {
-        grid-template-columns: 18px minmax(0, 1fr) 18px;
-        gap: 8px;
-    }
 
-    .arrow::after {
-        width: 14px;
-        height: 14px;
-    }
 
     .explore-grid {
         gap: 8px;
@@ -688,9 +646,6 @@ html {
     max-width: min(1280px, 110vh);
 }
 
-.section2 .artist-slides {
-    max-width: min(1000px, 100vh);
-}
 
 @media(max-width:700px), (max-height:600px) {
     html {
@@ -1012,7 +967,7 @@ html {
 
 .navigation.on-dark a {
     color: #fff;
-    text-shadow: 0 1px 5px #000;
+    text-shadow: none;
 }
 
 .navigation.on-dark a.current,
@@ -1027,3 +982,70 @@ html {
 .explore-window:focus-within .explore-grid {
     animation-play-state: running !important;
 }
+
+/* Hero-only navigation and shared ABOUT header */
+.hero-header, body > .navigation { position: fixed; }
+.navigation a { text-shadow: none !important; box-shadow: none !important; }
+.shared-header {
+    position: fixed; inset: 0 0 auto; height: 100px; width: 100%;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0; z-index: 10000; background: white; color: #333333;
+    pointer-events: auto; text-transform: uppercase;
+}
+.shared-header[hidden] { display: none; }
+.shared-header .logo { margin-left: 8px; }
+.shared-header .logo img { height: 100px; width: 150px; object-fit: contain; }
+.shared-header ul { display: flex; justify-content: center; align-items: center; gap: 24px; padding-right: 30px; }
+.shared-header li { font-weight: 600; line-height: 22px; }
+.shared-header li:hover { color: #DF3325; }
+#fullpage > section:not(.hero):not(.section3):not(.section4):not(.section5) {
+    padding: 100px var(--edge) 24px;
+}
+#fullpage > .section3, #fullpage > section.section4:not(.hero):not(.section3),
+#fullpage > section.section5:not(.hero):not(.section3) { padding-top: 100px; }
+#fullpage > footer { padding-inline: var(--edge); }
+@media (max-width: 768px) {
+    .shared-header .logo img { width: 100px; }
+    .shared-header ul { gap: 10px; padding-right: 12px; font-size: 11px; }
+}
+@media (max-width: 700px) {
+    .navigation { top: 0; }
+    .section4 h1, .section5 > .content { padding-top: 24px; }
+}
+
+/* Switch navigation at the midpoint of the viewport. */
+body > .navigation, .hero-header { transition: opacity .2s ease, visibility .2s; }
+body.past-hero > .navigation, body.past-hero .hero-header { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* FNC ARTIST: 3D flip cards */
+.section2 .category-card { position: relative; perspective: 700px; overflow: visible; background: transparent; }
+.section2 .category-flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .6s; }
+.section2 .category-flip > .category-front,
+.section2 .category-flip > .category-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+}
+.section2 .category-front { transform: rotateY(0deg); }
+.section2 .category-back { transform: rotateY(180deg); background: #fff; border: 1px solid #eee; }
+.section2 .category-back img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 12%; object-fit: contain; opacity: .12; filter: none; }
+.section2 .category-back span { inset: 0; color: #333; }
+.section2 .category-card:hover .category-flip, .section2 .category-card:focus-visible .category-flip { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .section2 .category-flip { transition: none; } }
+
+/* Static, equal-size artist cards */
+.section2 .artist-categories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.5vw, 24px); width: 100%; max-width: none; margin: 0 auto; }
+.section2 .category-card { width: 100%; aspect-ratio: 3 / 5; }
+.section2 .category-flip span { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; z-index: 1; }
+
+/* Full-page portrait artist cards */
+#fullpage > section.section2:not(.hero):not(.section3):not(.section4):not(.section5) { padding: 100px clamp(16px, 3vw, 56px) 20px; }
+.section2 > .content { max-width: none; text-align: center; }
+.section2 h1 { margin-bottom: clamp(12px, 2vh, 24px); }
+.section2 .artist-categories { width: min(100%, calc((100svh - 205px) * 1.8 + 48px)); gap: clamp(8px, 1.5vw, 24px); }
+@media (max-width: 700px) { .section2 .artist-categories { width: 100%; } }

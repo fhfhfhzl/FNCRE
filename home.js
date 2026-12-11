@@ -11,57 +11,22 @@ document.querySelectorAll('.artist-track').forEach(track => {
 });
 
 
-const nav = document.querySelector('.navigation');
-
+const hero = document.querySelector('.hero');
+const sharedHeader = document.querySelector('.shared-header');
+const heroMenu = document.querySelector('body > .navigation');
+const heroHeader = document.querySelector('.hero-header');
 function updateMenu() {
-    if (!nav) return;
-
-    const rect = nav.getBoundingClientRect();
-    const y = rect.top + rect.height / 2;
-
-    const regions = [
-        ...document.querySelectorAll('main footer'),
-        ...document.querySelectorAll('#fullpage > section')
-    ];
-
-    const region = regions.find(section => {
-        const r = section.getBoundingClientRect();
-
-        return r.top <= y && r.bottom > y;
-    });
-
-    const isDark = region &&
-        region.matches('.section1, .section3, .section4, footer');
-
-    nav.classList.toggle('on-dark', !!isDark);
+    if (!hero || !sharedHeader) return;
+    const switched = hero.getBoundingClientRect().bottom <= window.innerHeight * 0.5;
+    document.body.classList.toggle('past-hero', switched);
+    sharedHeader.hidden = !switched;
+    if (heroMenu) heroMenu.inert = switched;
+    if (heroHeader) heroHeader.inert = switched;
 }
-
-window.addEventListener('scroll', updateMenu, {
-    passive: true
-});
-
+window.addEventListener('scroll', updateMenu, { passive: true });
 window.addEventListener('resize', updateMenu);
 window.addEventListener('load', updateMenu);
-
 updateMenu();
-
-
-const slides = document.querySelector('.artist-slides');
-const prev = document.querySelector('.prev');
-const next = document.querySelector('.next');
-
-if (slides && prev && next) {
-
-    prev.addEventListener('click', () => {
-        slides.prepend(slides.lastElementChild);
-    });
-
-    next.addEventListener('click', () => {
-        slides.append(slides.firstElementChild);
-    });
-
-}
-
 
 const explore = document.querySelector('.explore-grid');
 

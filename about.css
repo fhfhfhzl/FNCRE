@@ -764,3 +764,9 @@ footer .copyright {
         padding-left: 20px;
     }
 }
+
+
+
+html {
+    scroll-snap-type: none !important;
+}

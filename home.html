@@ -12,17 +12,30 @@
 </head>
 
 <body>
-    <header><a class="logo" href="home.html"><img alt="FNC ENTERTAINMENT" src="img/logo.png" /></a>
+    <header class="hero-header"><a class="logo" href="home.html"><img alt="FNC ENTERTAINMENT" src="img/logo.png" /></a>
     </header>
-    <nav aria-label="주 메뉴" class="navigation">
+    <nav aria-label="주 메뉴" class="navigation on-dark">
         <ul>
             <li><a aria-current="page" class="current" href="home.html">HOME</a></li>
             <li><a href="about.html">ABOUT</a></li>
-            <li><a href="#artist">ARTIST</a></li>
-            <li><a href="#explore">AUDITION</a></li>
-            <li><a href="#explore">STORE</a></li>
+            <li><a href="artist.html">ARTIST</a></li>
+            <li><a href="home.html#explore">AUDITION</a></li>
         </ul>
     </nav>
+    <header class="shared-header" hidden>
+        <div class="logo">
+            <a href="home.html"><img src="img/logo.png" alt=""></a>
+        </div>
+
+        <nav class="shared-navigation">
+            <ul>
+                <li><a href="home.html" aria-current="page">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="artist.html">ARTIST</a></li>
+                <li><a href="home.html#explore">AUDITION</a></li>
+            </ul>
+        </nav>
+    </header>
     <main id="fullpage">
         <section class="section1 hero section" data-anchor="s1" id="home">
             <div class="artist-gallery">
@@ -230,14 +243,11 @@
         <section class="section2 light section" data-anchor="s2" id="artist">
             <div class="content">
                 <h1>FNC ARTIST</h1>
-                <div class="artist-slider">
-                    <button aria-label="이전 아티스트 분류" class="arrow prev" type="button"></button>
-                    <div class="artist-slides">
-                        <a class="category-card" href="#"><img alt="" src="img/정해인.webp" /><span>ACTORS</span></a>
-                        <a class="category-card" href="#"><img alt="" src="img/cn.webp" /><span>SINGERS</span></a>
-                        <a class="category-card" href="#"><img alt="" src="img/이형택.jpg" /><span>OTHERS</span></a>
-                    </div><button aria-label="다음 아티스트 분류" class="arrow next" type="button"></button>
-                </div>
+                <div class="artist-categories">
+                        <a class="category-card" href="artist.html?category=actors"><div class="category-flip"><div class="category-front"><img alt="" src="img/정해인.webp" /><span>ACTORS</span></div><div class="category-back"><img src="img/logo.png" alt="FNC ENTERTAINMENT"><span>ACTORS</span></div></div></a>
+                        <a class="category-card" href="artist.html?category=singers"><div class="category-flip"><div class="category-front"><img alt="" src="img/cn.webp" /><span>SINGERS</span></div><div class="category-back"><img src="img/logo.png" alt="FNC ENTERTAINMENT"><span>SINGERS</span></div></div></a>
+                        <a class="category-card" href="artist.html?category=others"><div class="category-flip"><div class="category-front"><img alt="" src="img/이형택.jpg" /><span>OTHERS</span></div><div class="category-back"><img src="img/logo.png" alt="FNC ENTERTAINMENT"><span>OTHERS</span></div></div></a>
+                    </div>
             </div>
         </section>
         <section class="section3 dark section" data-anchor="s3" id="release">
