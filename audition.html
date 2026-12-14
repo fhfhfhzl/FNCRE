@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUDITION | FNC ENTERTAINMENT</title>
+    <link rel="stylesheet" href="audition.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
+    <link href="https://fonts.cdnfonts.com/css/eurostile" rel="stylesheet">
+    <link href="https://db.onlinewebfonts.com/c/e42e255304389bb383e86ad558fc1968?family=Eurostile+LT+W01+Bold" rel="stylesheet">
+    <script src="audition.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="home.html"><img src="img/logo.png" alt="FNC ENTERTAINMENT"></a>
+        <nav aria-label="주 메뉴">
+            <ul>
+                <li><a href="home.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="artist.html">ARTIST</a></li>
+                <li><a href="audition.html" aria-current="page">AUDITION</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="audition-page">
+        <h1 class="audition-heading">
+            <span>FNC ENTERTAINMENT</span>
+            <strong>AUDITION</strong>
+        </h1>
+
+        <section class="audition-board" aria-label="오디션 목록">
+            <div class="audition-tabs" role="tablist" aria-label="오디션 상태">
+                <button id="tab-ongoing" type="button" role="tab" aria-selected="true" aria-controls="ongoing-panel">진행중·최근 오디션</button>
+                <button id="tab-ended" type="button" role="tab" aria-selected="false" aria-controls="ended-panel" tabindex="-1">종료된 오디션</button>
+            </div>
+
+            <div class="audition-stage">
+                <section id="ongoing-panel" class="audition-panel" role="tabpanel" aria-labelledby="tab-ongoing" tabindex="0">
+                    <ul class="audition-grid">
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2025-global.webp" data-title="2025 FNC GLOBAL AUDITION" data-status="최근 공고" aria-label="2025 FNC GLOBAL AUDITION 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2025-global-thumb.webp" alt="2025 FNC GLOBAL AUDITION" loading="eager" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2025-jikei-com-japan.webp" data-title="2025 FNC × JIKEI COM AUDITION in JAPAN" data-status="최근 공고" aria-label="2025 FNC × JIKEI COM AUDITION in JAPAN 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2025-jikei-com-japan-thumb.webp" alt="2025 FNC × JIKEI COM AUDITION in JAPAN" loading="eager" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2025-bandit.webp" data-title="2025 FNC BANDit : steal the stage" data-status="최근 공고" aria-label="2025 FNC BANDit : steal the stage 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2025-bandit-thumb.webp" alt="2025 FNC BANDit : steal the stage" loading="eager" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2025-new-actors.webp" data-title="2025 FNC 신인배우 오디션" data-status="최근 공고" aria-label="2025 FNC 신인배우 오디션 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2025-new-actors-thumb.webp" alt="2025 FNC 신인배우 오디션" loading="eager" decoding="async">
+                            </button>
+                        </li>
+                    </ul>
+                </section>
+
+                <section id="ended-panel" class="audition-panel" role="tabpanel" aria-labelledby="tab-ended" tabindex="0" hidden>
+                    <ul class="audition-grid">
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2024-global.webp" data-title="2024 FNC GLOBAL AUDITION" data-status="종료된 오디션" aria-label="2024 FNC GLOBAL AUDITION 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2024-global-thumb.webp" alt="2024 FNC GLOBAL AUDITION" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2023-global.webp" data-title="2023 FNC GLOBAL AUDITION" data-status="종료된 오디션" aria-label="2023 FNC GLOBAL AUDITION 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2023-global-thumb.webp" alt="2023 FNC GLOBAL AUDITION" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2023-youth.webp" data-title="2023 FNC PICK UP STAGE : YOUTH" data-status="종료된 오디션" aria-label="2023 FNC PICK UP STAGE : YOUTH 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2023-youth-thumb.webp" alt="2023 FNC PICK UP STAGE : YOUTH" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2022-actors-6th.webp" data-title="2022 FNC PICK UP STAGE : ACTORS 6th" data-status="종료된 오디션" aria-label="2022 FNC PICK UP STAGE : ACTORS 6th 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2022-actors-6th-thumb.webp" alt="2022 FNC PICK UP STAGE : ACTORS 6th" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2022-city-tour.webp" data-title="2022 FNC CITY TOUR AUDITION" data-status="종료된 오디션" aria-label="2022 FNC CITY TOUR AUDITION 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2022-city-tour-thumb.webp" alt="2022 FNC CITY TOUR AUDITION" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2022-thailand-singapore.webp" data-title="2022 FNC PICK UP STAGE : THAILAND &amp; SINGAPORE" data-status="종료된 오디션" aria-label="2022 FNC PICK UP STAGE : THAILAND &amp; SINGAPORE 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2022-thailand-singapore-thumb.webp" alt="2022 FNC PICK UP STAGE : THAILAND &amp; SINGAPORE" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2022-au-nz-tour.webp" data-title="2022 FNC PICK UP STAGE : AU &amp; NZ TOUR" data-status="종료된 오디션" aria-label="2022 FNC PICK UP STAGE : AU &amp; NZ TOUR 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2022-au-nz-tour-thumb.webp" alt="2022 FNC PICK UP STAGE : AU &amp; NZ TOUR" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2022-canada-tour.webp" data-title="2022 FNC PICK UP STAGE : CANADA TOUR" data-status="종료된 오디션" aria-label="2022 FNC PICK UP STAGE : CANADA TOUR 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2022-canada-tour-thumb.webp" alt="2022 FNC PICK UP STAGE : CANADA TOUR" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2022-usa-tour.webp" data-title="2022 FNC PICK UP STAGE : USA TOUR" data-status="종료된 오디션" aria-label="2022 FNC PICK UP STAGE : USA TOUR 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2022-usa-tour-thumb.webp" alt="2022 FNC PICK UP STAGE : USA TOUR" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2021-in-star.webp" data-title="2021 PICK UP STAGE : IN-STAR" data-status="종료된 오디션" aria-label="2021 PICK UP STAGE : IN-STAR 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2021-in-star-thumb.webp" alt="2021 PICK UP STAGE : IN-STAR" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2021-worldwide-chapter-2.webp" data-title="2021 PICK UP STAGE : WORLDWIDE CHAPTER 2" data-status="종료된 오디션" aria-label="2021 PICK UP STAGE : WORLDWIDE CHAPTER 2 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2021-worldwide-chapter-2-thumb.webp" alt="2021 PICK UP STAGE : WORLDWIDE CHAPTER 2" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2021-youth.webp" data-title="2021 FNC PICK UP STAGE : YOUTH" data-status="종료된 오디션" aria-label="2021 FNC PICK UP STAGE : YOUTH 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2021-youth-thumb.webp" alt="2021 FNC PICK UP STAGE : YOUTH" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2021-band.webp" data-title="2021 FNC PICK UP STAGE : BAND" data-status="종료된 오디션" aria-label="2021 FNC PICK UP STAGE : BAND 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2021-band-thumb.webp" alt="2021 FNC PICK UP STAGE : BAND" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2021-actors-5th.webp" data-title="2021 FNC PICK UP STAGE : ACTORS 5th" data-status="종료된 오디션" aria-label="2021 FNC PICK UP STAGE : ACTORS 5th 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2021-actors-5th-thumb.webp" alt="2021 FNC PICK UP STAGE : ACTORS 5th" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2021-worldwide-chapter-1.webp" data-title="2021 PICK UP STAGE : WORLDWIDE CHAPTER 1" data-status="종료된 오디션" aria-label="2021 PICK UP STAGE : WORLDWIDE CHAPTER 1 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2021-worldwide-chapter-1-thumb.webp" alt="2021 PICK UP STAGE : WORLDWIDE CHAPTER 1" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2020-girls.webp" data-title="2020 FNC PICK UP STAGE : GIRLS" data-status="종료된 오디션" aria-label="2020 FNC PICK UP STAGE : GIRLS 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2020-girls-thumb.webp" alt="2020 FNC PICK UP STAGE : GIRLS" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2020-zoom.webp" data-title="2020 FNC PICK UP STAGE : ZOOM" data-status="종료된 오디션" aria-label="2020 FNC PICK UP STAGE : ZOOM 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2020-zoom-thumb.webp" alt="2020 FNC PICK UP STAGE : ZOOM" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2020-actors-4th.webp" data-title="2020 FNC PICK UP STAGE : ACTORS 4th" data-status="종료된 오디션" aria-label="2020 FNC PICK UP STAGE : ACTORS 4th 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2020-actors-4th-thumb.webp" alt="2020 FNC PICK UP STAGE : ACTORS 4th" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2020-youth.webp" data-title="2020 FNC PICK UP STAGE : YOUTH" data-status="종료된 오디션" aria-label="2020 FNC PICK UP STAGE : YOUTH 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2020-youth-thumb.webp" alt="2020 FNC PICK UP STAGE : YOUTH" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2019-boys.webp" data-title="2019 FNC PICK UP STAGE : BOYS" data-status="종료된 오디션" aria-label="2019 FNC PICK UP STAGE : BOYS 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2019-boys-thumb.webp" alt="2019 FNC PICK UP STAGE : BOYS" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2019-new-york.webp" data-title="2019 FNC PICK UP STAGE : NEW YORK" data-status="종료된 오디션" aria-label="2019 FNC PICK UP STAGE : NEW YORK 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2019-new-york-thumb.webp" alt="2019 FNC PICK UP STAGE : NEW YORK" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2019-actors-3rd.webp" data-title="2019 FNC PICK UP STAGE : ACTORS 3rd" data-status="종료된 오디션" aria-label="2019 FNC PICK UP STAGE : ACTORS 3rd 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2019-actors-3rd-thumb.webp" alt="2019 FNC PICK UP STAGE : ACTORS 3rd" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2018-actors-2nd.webp" data-title="2018 FNC PICK UP STAGE : ACTORS 2nd" data-status="종료된 오디션" aria-label="2018 FNC PICK UP STAGE : ACTORS 2nd 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2018-actors-2nd-thumb.webp" alt="2018 FNC PICK UP STAGE : ACTORS 2nd" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                        <li class="audition-card">
+                            <button type="button" class="poster-button" data-poster="img/audition/2018-actors.webp" data-title="2018 FNC PICK UP STAGE : ACTORS" data-status="종료된 오디션" aria-label="2018 FNC PICK UP STAGE : ACTORS 포스터 보기" aria-haspopup="dialog">
+                                <img src="img/audition/2018-actors-thumb.webp" alt="2018 FNC PICK UP STAGE : ACTORS" loading="lazy" decoding="async">
+                            </button>
+                        </li>
+                    </ul>
+                </section>
+                <div class="audition-pagination" aria-label="오디션 목록 페이지">
+                    <button type="button" class="audition-page-arrow audition-prev" id="audition-prev" aria-label="이전 페이지" aria-controls="ongoing-panel" aria-disabled="true">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <span id="audition-page-count" class="audition-page-count" aria-live="polite" aria-atomic="true">1/1</span>
+                    <button type="button" class="audition-page-arrow audition-next" id="audition-next" aria-label="다음 페이지" aria-controls="ongoing-panel" aria-disabled="true">
+                        <span aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="poster-dialog" id="poster-dialog" aria-labelledby="poster-title">
+        <div class="poster-toolbar">
+            <div class="poster-heading">
+                <p id="poster-status"></p>
+                <h2 id="poster-title"></h2>
+            </div>
+            <div class="poster-actions">
+                <button type="button" id="poster-zoom" aria-pressed="false" disabled>원본 확대</button>
+                <button type="button" id="poster-close" aria-label="팝업 닫기" autofocus>×</button>
+            </div>
+        </div>
+        <div class="poster-image-scroll" tabindex="0" aria-label="오디션 포스터">
+            <img id="poster-image" alt="" hidden>
+            <p id="poster-loading" role="status" hidden>포스터 불러오는 중…</p>
+            <p id="poster-error" role="status" hidden>포스터를 불러올 수 없습니다.</p>
+        </div>
+    </dialog>
+</body>
+</html>
