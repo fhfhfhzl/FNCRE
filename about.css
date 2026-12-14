@@ -1,3 +1,7 @@
+:root {
+    --red: #EF2B20;
+}
+
 * {
     padding: 0;
     margin: 0;
@@ -7,7 +11,7 @@
 
 li {
     list-style: none;
-    line-height: 22px;
+    line-height: 1.6;
 }
 
 a {
@@ -23,7 +27,7 @@ h5 {
 
 p {
     font-size: 14px;
-    line-height: 22px;
+    line-height: 1.6;
     font-weight: 400;
 }
 
@@ -34,11 +38,12 @@ img {
 }
 
 body {
-    font-family: 'SUIT', sans-serif;
+    font-family: 'SUIT', 'Malgun Gothic', sans-serif;
     background-color: white;
     color: #333333;
     text-transform: uppercase;
     font-size: 14px;
+    line-height: 1.6;
     text-align: center;
 }
 
@@ -71,8 +76,9 @@ header li {
     font-weight: 600;
 }
 
-header li:hover {
-    color: #DF3325;
+header li:hover,
+header a[aria-current="page"] {
+    color: var(--red);
 }
 
 header img {
@@ -115,10 +121,10 @@ section {
 }
 
 section h1 {
-    font-family: 'Eurostile Extended', 'SUIT', sans-serif;
-    color: #DF3325;
+    font-family: 'Eurostile', 'EuroStyle', 'Eurostile LT W01 Bold', 'SUIT', sans-serif;
+    color: var(--red);
     font-size: 32px;
-    font-weight: 900;
+    font-weight: 700;
     padding-bottom: 50px;
     line-height: 1.2;
 }
@@ -161,7 +167,7 @@ section h1 {
 }
 
 .section1 p {
-    color: #666666;
+    color: #333333;
     margin-bottom: 5px;
 }
 
@@ -233,7 +239,7 @@ section h1 {
 
 .section2 p {
     font-size: 14px;
-    line-height: 22px;
+    line-height: 1.6;
     color: #FFFFFF;
 }
 
@@ -270,7 +276,7 @@ section h1 {
 }
 
 .section3 h5 {
-    color: #DF3325;
+    color: var(--red);
     font-size: 14px;
     padding-bottom: 16px;
 }
@@ -283,14 +289,14 @@ section h1 {
 
 .section3 p {
     margin-bottom: 10px;
-    color: #666666;
+    color: #333333;
 }
 
 .section3 li {
     padding: 8px 0;
     border-bottom: 1px solid #dddddd;
     font-size: 14px;
-    color: #666666;
+    color: #333333;
 }
 
 .section4 {
@@ -312,7 +318,7 @@ section h1 {
     grid-column: 1;
     grid-row: 1;
     padding: 70px 0 0 10%;
-    border-right: 1px solid #DF3325;
+    border-right: 1px solid var(--red);
 }
 
 .section4 .history-recent {
@@ -335,18 +341,18 @@ section h1 {
 .section4 h2 {
     font-size: 40px;
     font-weight: 500;
-    color: #DF3325;
+    color: var(--red);
     line-height: 1.2;
 }
 
 .section4 .history-text {
-    border-left: 1px solid #DF3325;
+    border-left: 1px solid var(--red);
     padding-left: 40px;
     min-height: 36px;
 }
 
 .section4 p {
-    color: #666666;
+    color: #333333;
     padding: 7px 0;
 }
 
@@ -371,7 +377,7 @@ section h1 {
     font-size: 20px;
     font-weight: 600;
     text-align: center;
-    padding-bottom: 30px;
+    padding-bottom: 24px;
 }
 
 .section5 .map {
@@ -415,21 +421,21 @@ footer {
     justify-content: space-between;
     gap: 30px;
     padding-bottom: 30px;
-    border-bottom: 1px solid #DF3325;
+    border-bottom: 1px solid var(--red);
 }
 
 .footer-logo {
     display: inline-block;
-    font-family: 'Eurostile Extended', 'SUIT', sans-serif;
+    font-family: 'Eurostile', 'EuroStyle', 'Eurostile LT W01 Bold', 'SUIT', sans-serif;
     color: #FFFFFF;
     font-size: 32px;
-    font-weight: 900;
+    font-weight: 700;
     margin-bottom: 20px;
 }
 
 .footer-info p {
     font-size: 14px;
-    line-height: 20px;
+    line-height: 1.6;
 }
 
 .family-site select {
@@ -476,7 +482,7 @@ footer .sns svg {
 }
 
 footer a:hover {
-    color: #DF3325;
+    color: var(--red);
 }
 
 footer .copyright {
@@ -556,7 +562,7 @@ footer .copyright {
     }
 
     .section5 h2 {
-        padding-bottom: 20px;
+        padding-bottom: 16px;
     }
 
     .section4 .history-item {
@@ -629,11 +635,13 @@ footer .copyright {
 
     .section2 .item-group {
         min-height: 300px;
-        height: 300px;
+        height: auto;
+        align-items: stretch;
     }
 
     .section2 .text {
-        height: 100%;
+        min-height: 300px;
+        height: auto;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -651,8 +659,8 @@ footer .copyright {
     }
 
     .section2 p {
-        font-size: 13px;
-        line-height: 20px;
+        font-size: 14px;
+        line-height: 1.6;
     }
 
     .section3 {
@@ -695,7 +703,7 @@ footer .copyright {
     }
 
     .section5 h2 {
-        padding-bottom: 115px;
+        padding-bottom: 24px;
     }
 
     footer {
@@ -723,7 +731,7 @@ footer .copyright {
     grid-column: 1;
     grid-row: 1;
     padding: 125px 0 0 10%;
-    border-right: 1px solid #DF3325;
+    border-right: 1px solid var(--red);
 }
 
 .section4 .history-recent {
