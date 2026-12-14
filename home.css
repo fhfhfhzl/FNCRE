@@ -5,7 +5,7 @@
 }
 
 :root {
-    --red: #DF3325;
+    --red: #EF2B20;
     --rail: clamp(130px, 15vw, 250px);
     --edge: clamp(24px, 4vw, 72px);
 }
@@ -15,11 +15,12 @@ html {
 }
 
 body {
-    font-family: 'SUIT', sans-serif;
-    color: #333;
+    font-family: 'SUIT', 'Malgun Gothic', sans-serif;
+    color: #333333;
     background: #fff;
     text-align: center;
     font-size: 14px;
+    line-height: 1.6;
     overflow-x: hidden;
 }
 
@@ -92,6 +93,11 @@ header>* {
     gap: clamp(10px, 2vh, 22px);
 }
 
+body > .navigation a {
+    font-family: 'Eurostile', 'EuroStyle', 'Eurostile LT W01 Bold', 'SUIT', sans-serif;
+    font-weight: 700;
+}
+
 .navigation a {
     display: block;
     font-size: clamp(18px, 2vw, 32px);
@@ -124,10 +130,10 @@ section {
 }
 
 h1 {
-    font-family: 'Eurostile Extended', 'SUIT', sans-serif;
+    font-family: 'Eurostile', 'EuroStyle', 'Eurostile LT W01 Bold', 'SUIT', sans-serif;
     color: var(--red);
     font-size: clamp(26px, 3vw, 46px);
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.2;
     margin-bottom: clamp(24px, 4vh, 48px);
 }
@@ -406,9 +412,10 @@ footer {
 
 .footer-logo {
     display: inline-block;
+    font-family: 'Eurostile', 'EuroStyle', 'Eurostile LT W01 Bold', 'SUIT', sans-serif;
     color: white;
     font-size: clamp(18px, 2vw, 30px);
-    font-weight: 900;
+    font-weight: 700;
     margin-bottom: 15px;
 }
 
@@ -997,7 +1004,7 @@ html {
 .shared-header .logo img { height: 100px; width: 150px; object-fit: contain; }
 .shared-header ul { display: flex; justify-content: center; align-items: center; gap: 24px; padding-right: 30px; }
 .shared-header li { font-weight: 600; line-height: 22px; }
-.shared-header li:hover { color: #DF3325; }
+.shared-header li:hover, .shared-header a[aria-current="page"] { color: var(--red); }
 #fullpage > section:not(.hero):not(.section3):not(.section4):not(.section5) {
     padding: 100px var(--edge) 24px;
 }
