@@ -778,3 +778,88 @@ footer .copyright {
 html {
     scroll-snap-type: none !important;
 }
+
+/* SECTION2 - FLIP CARD */
+.section2 .item-group {
+    display: block;
+    perspective: 1000px;
+    overflow: visible;
+    isolation: auto;
+    cursor: pointer;
+}
+.section2 .flip-inner {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease;
+}
+.section2 .item-group:hover .flip-inner,
+.section2 .item-group:focus-within .flip-inner {
+    transform: rotateY(180deg);
+}
+.section2 .flip-front,
+.section2 .text {
+    grid-area: 1 / 1;
+    width: 100%;
+    min-height: 300px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+.section2 .flip-front {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.section2 .img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.section2 img,
+.section2 .item-group:hover img {
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.5);
+    transform: none;
+}
+.section2 .img-text {
+    position: relative;
+    z-index: 1;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+}
+.section2 .text {
+    transform: rotateY(180deg);
+    background-color: var(--red);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    text-align: left;
+    word-break: keep-all;
+}
+.section2 h5 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    padding: 0;
+}
+.section2 p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+    .section2 .flip-inner { transition: none; }
+}
